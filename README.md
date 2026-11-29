@@ -24,6 +24,14 @@ xcodebuild -project src/Owenate.xcodeproj -scheme Owenate -configuration Release
 open build/DerivedData/Build/Products/Release/Owenate.app
 ```
 
+To install a permanent copy on this Mac, run:
+
+```bash
+scripts/install-local.sh            # or --no-login-item to skip launch at login
+```
+
+This creates (once) a self-signed "Owenate Local Signing" identity in the login keychain, builds Release signed with it, installs to `/Applications/Owenate.app`, and registers a LaunchAgent (`~/Library/LaunchAgents/com.owencross289.owenate.launcher.plist`) so it starts at login. The stable identity means macOS treats every rebuild as the same app. Re-run the script to update the installed copy.
+
 ## Credits
 
 - Tomas Franzén of Lighthead Software originally developed Caffeine in 2006.
